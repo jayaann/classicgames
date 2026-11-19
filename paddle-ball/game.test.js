@@ -16,7 +16,7 @@ test("ball moves at the same pace regardless of frame rate", () => {
   for (let i = 0; i < 144; i++) fast.update(1 / 144);
   assert.ok(Math.abs(slow.ball.x - fast.ball.x) < 0.001);
   assert.ok(Math.abs(slow.ball.y - fast.ball.y) < 0.001);
-  assert.ok(Math.abs(Math.hypot(slow.ball.vx, slow.ball.vy) - 180) < 0.001);
+  assert.ok(Math.abs(Math.hypot(slow.ball.vx, slow.ball.vy) - 260) < 0.001);
 });
 
 test("ball rebounds from the left, right, and top walls", () => {
@@ -36,11 +36,11 @@ test("ball rebounds from the left, right, and top walls", () => {
 
 test("paddle catch bounces upward, scores once, and preserves ball speed", () => {
   const game = running();
-  Object.assign(game.ball, { x: 200, y: 450, vx: 0, vy: 180 });
+  Object.assign(game.ball, { x: 200, y: 450, vx: 0, vy: game.speed });
   game.update(0.1);
   assert.ok(game.ball.vy < 0);
   assert.equal(game.score, 1);
-  assert.ok(Math.abs(Math.hypot(game.ball.vx, game.ball.vy) - 180) < 0.001);
+  assert.ok(Math.abs(Math.hypot(game.ball.vx, game.ball.vy) - 260) < 0.001);
   game.update(0.1);
   assert.equal(game.score, 1);
 });
@@ -48,7 +48,7 @@ test("paddle catch bounces upward, scores once, and preserves ball speed", () =>
 test("catching opposite paddle edges aims the ball in opposite directions", () => {
   for (const x of [154, 246]) {
     const game = running();
-    Object.assign(game.ball, { x, y: 450, vx: 0, vy: 180 });
+    Object.assign(game.ball, { x, y: 450, vx: 0, vy: game.speed });
     game.update(0.1);
     assert.equal(Math.sign(game.ball.vx), x < 200 ? -1 : 1);
     assert.ok(game.ball.vy < 0);
@@ -109,7 +109,7 @@ test("pace changes speed without changing direction, position, score, or status"
   game.update(0.1);
   game.score = 3;
   const { x, y, vx, vy } = game.ball;
-  for (const speed of [120, 260, 180]) {
+  for (const speed of [180, 360, 260]) {
     game.setSpeed(speed);
     assert.ok(Math.abs(Math.hypot(game.ball.vx, game.ball.vy) - speed) < 0.001);
     assert.ok(Math.abs(game.ball.vx / game.ball.vy - vx / vy) < 0.001);
@@ -121,7 +121,7 @@ test("pace changes speed without changing direction, position, score, or status"
 });
 
 test("each selected pace survives paddle returns and restarts", () => {
-  for (const speed of [120, 180, 260]) {
+  for (const speed of [180, 260, 360]) {
     const game = running();
     game.setSpeed(speed);
     Object.assign(game.ball, { x: 180, y: 455, vx: 0, vy: speed });
@@ -139,18 +139,18 @@ test("pace can be changed while paused without resuming or moving the ball", () 
   const game = running();
   game.status = "paused";
   const { x, y } = game.ball;
-  game.setSpeed(120);
+  game.setSpeed(180);
   game.update(0.1);
   assert.equal(game.status, "paused");
   assert.equal(game.ball.x, x);
   assert.equal(game.ball.y, y);
-  assert.ok(Math.abs(Math.hypot(game.ball.vx, game.ball.vy) - 120) < 0.001);
+  assert.ok(Math.abs(Math.hypot(game.ball.vx, game.ball.vy) - 180) < 0.001);
 });
 
 test("invalid pace is rejected without changing game speed", () => {
   const game = running();
   for (const speed of [0, -1, NaN, Infinity, "120"]) {
     assert.throws(() => game.setSpeed(speed), RangeError);
-    assert.equal(game.speed, 180);
+    assert.equal(game.speed, 260);
   }
 });

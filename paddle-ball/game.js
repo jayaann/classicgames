@@ -5,7 +5,7 @@
     constructor() {
       this.width = 400;
       this.height = 520;
-      this.speed = 180;
+      this.speed = 260;
       this.reset();
     }
 
