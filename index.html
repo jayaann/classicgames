@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172324">
+  <title>Snake | Pocket Arcade</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="snake.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <span class="eyebrow">POCKET ARCADE / 001</span>
+      <h1>Small screen.<br>Big nostalgia.</h1>
+      <p>No downloads. No distractions.<br>Just one more bite.</p>
+    </header>
+    <section class="phone" aria-label="Snake game">
+      <div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="brand">S N A K E <span>CLASSIC</span></div>
+      <div class="screen">
+        <div class="statusbar"><span>●●●● POCKET</span><span aria-label="Full battery">▰▰▰</span></div>
+        <div class="scoreboard">
+          <div>SCORE <strong id="score">000</strong></div>
+          <div>BEST <strong id="best">000</strong></div>
+        </div>
+        <div class="board">
+          <canvas id="game" width="400" height="400" role="img" aria-label="Snake playing field. Use arrow keys or the directional buttons."></canvas>
+          <div id="overlay" class="overlay">
+            <h2 id="message">SNAKE</h2>
+            <p id="subtitle">A little game. An endless appetite.</p>
+            <button id="start" type="button">LET'S PLAY</button>
+          </div>
+        </div>
+        <div class="screen-footer"><span id="state" role="status" aria-live="polite">READY WHEN YOU ARE</span><span id="level">LVL 1</span></div>
+      </div>
+      <div class="softkeys">
+        <button id="restart" type="button">RESTART</button>
+        <button id="pause" type="button" disabled>PAUSE</button>
+      </div>
+      <div class="dpad" aria-label="Directional controls">
+        <button class="up" data-direction="up" type="button" aria-label="Move up">▲<small>2</small></button>
+        <button class="left" data-direction="left" type="button" aria-label="Move left">◀<small>4</small></button>
+        <div class="center" aria-hidden="true">●</div>
+        <button class="right" data-direction="right" type="button" aria-label="Move right">▶<small>6</small></button>
+        <button class="down" data-direction="down" type="button" aria-label="Move down">▼<small>8</small></button>
+      </div>
+      <div class="phone-bottom" aria-hidden="true">THE ORIGINAL TIME KILLER</div>
+    </section>
+    <aside class="instructions">
+      <span class="eyebrow">HOW TO PLAY</span>
+      <p>Eat. Grow. Repeat.<br>Don't hit the walls.<br>Or yourself.</p>
+      <div><kbd>↑</kbd><br><kbd>←</kbd> <kbd>↓</kbd> <kbd>→</kbd><span>or WASD to move</span></div>
+      <p class="hint"><kbd>Space</kbd> pause / resume<br>Swipe or tap on mobile.</p>
+      <label for="speed">YOUR PACE</label>
+      <select id="speed">
+        <option value="280">Easy does it</option>
+        <option value="220" selected>Classic</option>
+        <option value="160">Fast fingers</option>
+      </select>
+      <p id="storage-note" class="hint" role="status" hidden>Best score cannot be saved in this browser.</p>
+    </aside>
+  </main>
+  <footer>BUILT FOR THE JOY OF DOING NOTHING ELSE.</footer>
+</body>
+</html>
