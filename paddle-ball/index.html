@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c22">
+  <title>Paddle Ball | Pocket Arcade</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="eyebrow">POCKET ARCADE / 002</span>
+      <h1>Paddle<span>Ball.</span></h1>
+      <p>One ball. Three walls.<br>You're the fourth.</p>
+      <div class="rules"><span>THE SIMPLE THINGS</span><p>Keep the ball in play.<br>Catch every bounce.<br>Miss once, and it's game over.</p></div>
+    </header>
+    <section class="arcade" aria-label="Paddle Ball game">
+      <div class="scoreboard"><div>RETURNS<strong id="score">00</strong></div><div class="badge">ENDLESS CLASSIC</div><div>BEST<strong id="best">00</strong></div></div>
+      <div class="court">
+        <canvas id="game" width="400" height="520" role="img" aria-label="Paddle Ball playing field. Move the paddle with left and right arrows, A and D, mouse, or touch."></canvas>
+        <div class="overlay" id="overlay">
+          <span class="eyebrow">KEEP IT GOING</span>
+          <h2 id="message">Don't let it drop.</h2>
+          <p id="subtitle">Move the paddle. Find your rhythm.</p>
+          <button id="start" class="primary" type="button">LET'S PLAY <span aria-hidden="true">&#8599;</span></button>
+        </div>
+      </div>
+      <div class="toolbar"><span id="status" role="status" aria-live="polite">READY WHEN YOU ARE</span><button id="pause" type="button" disabled>PAUSE</button><button id="restart" type="button">RESTART</button></div>
+      <div class="touch-controls" aria-label="Paddle controls"><button id="left" type="button" aria-label="Move paddle left">&#8592; LEFT</button><span>HOLD TO MOVE</span><button id="right" type="button" aria-label="Move paddle right">RIGHT &#8594;</button></div>
+      <p id="storage-note" role="status" hidden>Best score cannot be saved in this browser.</p>
+    </section>
+    <aside>
+      <span class="eyebrow">YOUR ONLY JOB</span><p>Be there<br>when it lands.</p>
+      <div class="keys"><kbd>&#8592;</kbd> <kbd>&#8594;</kbd><span>or A / D to move</span></div>
+      <p class="hint">Mouse or touch works too.<br><kbd>Space</kbd> pause / resume<br><kbd>Esc</kbd> pause</p>
+      <div class="pace">
+        <label for="speed">YOUR PACE</label>
+        <select id="speed">
+          <option value="120">Easy does it</option>
+          <option value="180" selected>Classic</option>
+          <option value="260">Fast fingers</option>
+        </select>
+      </div>
+      <div class="tip">AIM YOUR RETURN<p>Catch near the paddle's edge to send the ball sideways.</p></div>
+    </aside>
+  </main>
+  <footer>NO BRICKS. NO SECOND CHANCES. JUST ONE MORE ROUND.</footer>
+</body>
+</html>
