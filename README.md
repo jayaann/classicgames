@@ -2,6 +2,23 @@
 
 A collection of browser-based classic games. Each game lives in its own folder.
 
+## Play on itch.io
+
+Welcome to my little corner of classic gaming!
+
+I create simple, nostalgic browser games inspired by the games we grew up playing. No downloads or installations, just pick a game and play.
+
+- [Snake Classic](https://jayaann.itch.io/snake-classic): Eat, grow, and chase your best score. Just do not hit the walls or yourself.
+- [Paddle Ball](https://jayaann.itch.io/padd): Keep the ball bouncing. Catch every return, because one miss ends the game.
+- [Tetris](https://jayaann.itch.io/tetris): Rotate, stack, and clear lines. Keep the blocks from reaching the top.
+- [Minesweeper](https://jayaann.itch.io/minesweeper): Uncover safe squares, flag hidden mines, and trust the numbers. One wrong click ends the game.
+- [Battleship](https://jayaann.itch.io/battleship): Hide your fleet. Read the waters. Sink theirs first.
+- [Star Squadron](https://jayaann.itch.io/star-squadron): Dodge the dive. Break the formation. Defend the stars.
+
+Built for quick breaks and "just one more round."
+
+Visit the complete collection at [jayaann.itch.io](https://jayaann.itch.io).
+
 ## Snake
 
 Open `snake\index.html` in your browser to play. See [the Snake README](snake/README.md) for controls and a coding walkthrough.
