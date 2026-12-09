@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10282e">
+  <title>Battleship | Pocket Arcade</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="intro"><span class="eyebrow">POCKET ARCADE / 005</span><h1>Quiet seas.<br><span>Hidden fleets.</span></h1><p>Place your ships. Read the water. Make every shot count.</p></header>
+  <main>
+    <section class="command" aria-label="Battle controls"><div><span class="eyebrow" id="phase">DEPLOY YOUR FLEET</span><p id="status" role="status" aria-live="polite">Place your Carrier (5 squares).</p></div><button id="new-game" type="button">NEW GAME</button></section>
+    <section id="setup" class="setup" aria-label="Fleet placement"><p>Click a starting square on your ocean to place the next ship.</p><div class="setup-actions"><button id="rotate" type="button" aria-pressed="false">&#8635; HORIZONTAL</button><button id="random" type="button">RANDOM FLEET</button><button id="undo" type="button" disabled>UNDO</button><button id="start" class="primary" type="button" disabled>START BATTLE &#8594;</button></div></section>
+    <div class="oceans">
+      <section class="ocean-panel player-panel"><div class="panel-heading"><div><span class="eyebrow">HOME WATERS</span><h2>Your fleet</h2></div><span id="player-afloat" class="count">0 / 5 deployed</span></div><div class="chart"><div id="player-grid" class="grid" role="grid" aria-label="Your ocean. Place your ships here." aria-rowcount="11" aria-colcount="11"></div></div><div id="player-fleet" class="fleet" aria-label="Your fleet status"></div></section>
+      <section class="ocean-panel enemy-panel"><div class="panel-heading"><div><span class="eyebrow">UNCHARTED WATERS</span><h2>Enemy fleet</h2></div><span id="enemy-afloat" class="count">5 ships hidden</span></div><div class="chart"><div id="enemy-grid" class="grid" role="grid" aria-label="Enemy ocean. Choose a square to fire." aria-rowcount="11" aria-colcount="11"></div></div><div id="enemy-fleet" class="fleet" aria-label="Enemy fleet status"></div></section>
+    </div>
+    <section id="result" class="result" hidden><span class="eyebrow">BATTLE COMPLETE</span><h2 id="result-title">Victory.</h2><p id="result-text"></p><button id="play-again" class="primary" type="button">PLAY AGAIN</button></section>
+    <div class="bottom-row"><div class="legend"><span><i class="ship-key"></i> Your ship</span><span><i class="hit-key"></i> Hit</span><span><i class="miss-key"></i> Miss</span><span><i class="sunk-key"></i> Sunk</span></div><span id="shots">0 shots fired</span></div>
+    <section id="log-panel" class="log-panel" hidden aria-label="Battle log"><h2>LAST TRANSMISSIONS</h2><ol id="log"></ol></section>
+    <details class="instructions"><summary>HOW TO PLAY</summary><p>Place five ships horizontally or vertically, or use Random fleet. Ships may touch, but cannot overlap. Undo removes the last ship placed. Press R to rotate while placing.</p><p>Click the enemy grid to fire. You and the computer alternate one shot each, even after a hit. Sink all five enemy ships before your fleet is lost. The computer searches the ocean and follows up on hits; it does not inspect hidden ship positions.</p><p>On touch screens, tap to place or fire and use the orientation button. Keyboard: use arrow keys to navigate each ocean and Enter or Space to place/fire. Ship placement starts at the selected square and extends right or down. The computer's remaining ships are revealed when the battle ends.</p></details>
+  </main>
+  <footer>TWO OCEANS. FIVE SHIPS. ONE MORE ROUND.</footer>
+</body>
+</html>

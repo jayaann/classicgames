@@ -27,3 +27,49 @@ Run the Paddle Ball tests from the repository root:
 ```powershell
 node --test paddle-ball\game.test.js
 ```
+
+## Falling Blocks (Tetris-style)
+
+Open `tetris\index.html` in your browser. Rotate and drop seven different shapes to fill rows, clear lines, and level up. Includes three paces, a landing outline, next-piece previews, saved best score, and keyboard/touch controls. See [the game README](tetris/README.md) for controls and scoring.
+
+The itch.io upload package is `tetris\FallingBlocks.zip`.
+
+Run the game tests from the repository root:
+
+```powershell
+node --test tetris\game.test.js
+```
+
+## Minesweeper
+
+Open `minesweeper\index.html` in your browser. The classic grey desktop puzzle includes Beginner, Intermediate, and Expert boards, first-click-safe openings, flags, a timer, and numbered-square chording. Right-click to flag, or use Flag mode on touch screens. See [the game README](minesweeper/README.md) for rules and keyboard controls.
+
+The itch.io upload package is `minesweeper\Minesweeper.zip`.
+
+Run its tests from the repository root:
+
+```powershell
+node --test minesweeper\game.test.js
+```
+
+## Battleship
+
+Open `battleship\index.html` in your browser. Deploy five ships manually or randomly, then take turns firing at a computer opponent's hidden fleet. Includes placement previews, hit/miss and sunk-ship tracking, a battle log, keyboard/touch controls, and responsive two-ocean grids. See [the game README](battleship/README.md) for rules.
+
+The itch.io upload package is `battleship\Battleship.zip`.
+
+Run its tests from the repository root:
+
+```powershell
+node --test battleship\game.test.js
+```
+
+## Star Squadron (Galaxian-inspired)
+
+Open `galaxian\index.html` in your browser. Move, fire, and dodge diving raiders in a classic formation shooter with original pixel art. Includes escalating waves, three ships, pause/resume, saved best scores, and keyboard/touch controls. See [the game README](galaxian/README.md) for controls and scoring.
+
+The itch.io upload package is `galaxian\StarSquadron.zip`.
+
+```powershell
+node --test galaxian\game.test.js
+```

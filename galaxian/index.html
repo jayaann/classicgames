@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d22">
+  <title>Star Squadron | Pocket Arcade</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><span class="eyebrow">POCKET ARCADE / 006</span><h1>STAR <span>SQUADRON</span></h1><p>Hold the line. Dodge the dive. Defend the stars.</p></header>
+  <main>
+    <div class="cabinet">
+      <div class="scoreboard"><div>SCORE<strong id="score">00000</strong></div><div>BEST<strong id="best">00000</strong></div><div>WAVE<strong id="wave">01</strong></div></div>
+      <div class="screen">
+        <canvas id="game" width="420" height="560" tabindex="0" aria-label="Space shooter. Arrow keys or A and D move. Hold Space to fire. P pauses."></canvas>
+        <div id="overlay" class="overlay"><div><span class="eyebrow" id="overline">ALL PILOTS TO YOUR STATIONS</span><h2 id="message">The sky is not empty.</h2><p id="subtitle">Break the formation. Watch for diving raiders. Three ships. One mission.</p><button id="start" class="primary" type="button">START MISSION</button></div></div>
+      </div>
+      <div class="flight-bar"><span id="lives">SHIPS 3</span><span id="status" role="status" aria-live="polite">AWAITING LAUNCH</span></div>
+    </div>
+    <div class="actions"><button id="pause" type="button" disabled>PAUSE</button><button id="restart" type="button">NEW GAME</button></div>
+    <div class="touch-controls" aria-label="Touch controls"><button type="button" data-control="left" aria-label="Move left">&#9664;</button><button type="button" data-control="right" aria-label="Move right">&#9654;</button><button type="button" data-control="fire" class="fire">FIRE</button></div>
+    <p class="hint">&#8592; &#8594; or A / D to move &middot; Hold SPACE to fire &middot; P to pause</p>
+    <p id="storage-note" class="note" hidden>Best score cannot be saved in this browser.</p>
+    <details><summary>FLIGHT MANUAL</summary><p>Clear every enemy to advance. Raiders break away from the formation, swoop toward your position, and return from the top if they survive. Keep moving to dodge their aimed shots.</p><p>Hold Fire or Space for repeated shots, with up to three player shots on screen. Gold leaders earn 80 points, pink raiders 50, and blue scouts 30. Destroying a diving enemy doubles its value.</p><p>You have three ships. After a hit, your replacement flashes and is protected briefly. Later waves attack more often. On phones, hold an arrow and Fire together. The game pauses when you leave the tab.</p></details>
+  </main>
+  <footer>A GALAXIAN-INSPIRED SHOOTER WITH ORIGINAL PIXEL ART.</footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141c2c">
+  <title>Falling Blocks | Pocket Arcade</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <span class="eyebrow">POCKET ARCADE / 003</span>
+      <h1>Find your<br> <span>perfect fit.</span></h1>
+      <p>Seven shapes. Endless possibilities.<br>A little order in a falling world.</p>
+      <div class="rules"><span class="eyebrow">FALLING BLOCKS</span><p>Rotate. Place. Clear.<br>Complete a row to make room.<br>Don't let the stack reach the top.</p></div>
+    </header>
+    <section class="arcade" aria-label="Falling Blocks game">
+      <div class="scoreboard"><div>SCORE<strong id="score">0000</strong></div><div>BEST<strong id="best">0000</strong></div></div>
+      <div class="play-area">
+        <div class="board">
+          <canvas id="game" width="300" height="600" role="img" aria-label="Falling block board. Use arrow keys to move, Up to rotate, and Space to drop."></canvas>
+          <div class="overlay" id="overlay">
+            <span class="eyebrow">ONE PIECE AT A TIME</span>
+            <h2 id="message">Make room.</h2>
+            <p id="subtitle">Every piece has a place.</p>
+            <button id="start" class="primary" type="button">LET'S PLAY</button>
+          </div>
+        </div>
+        <div class="rail"><span>NEXT</span><canvas id="next" width="100" height="240" role="img" aria-label="Next three pieces"></canvas><span>LEVEL</span><strong id="level">01</strong><span>LINES</span><strong id="lines">00</strong></div>
+      </div>
+      <div class="toolbar"><span id="status" role="status" aria-live="polite">READY WHEN YOU ARE</span><button id="pause" type="button" disabled>PAUSE</button><button id="restart" type="button">RESTART</button></div>
+      <div class="controls" aria-label="Touch controls">
+        <button data-repeat="left" type="button" aria-label="Move left">&#8592;</button>
+        <button id="rotate" type="button" aria-label="Rotate clockwise">&#8635;</button>
+        <button data-repeat="right" type="button" aria-label="Move right">&#8594;</button>
+        <button data-repeat="down" type="button" aria-label="Soft drop">&#8595;</button>
+        <button id="drop" type="button" aria-label="Hard drop">DROP</button>
+      </div>
+      <p id="storage-note" role="status" hidden>Best score cannot be saved in this browser.</p>
+    </section>
+    <aside>
+      <span class="eyebrow">A PLACE FOR EVERY PIECE</span>
+      <p class="tagline">Keep calm.<br>Keep clearing.</p>
+      <dl><dt><kbd>&#8592;</kbd> <kbd>&#8594;</kbd></dt><dd>Move left / right</dd><dt><kbd>&#8593;</kbd> <kbd>X</kbd></dt><dd>Rotate clockwise</dd><dt><kbd>Z</kbd></dt><dd>Rotate counterclockwise</dd><dt><kbd>&#8595;</kbd></dt><dd>Soft drop</dd><dt><kbd>Space</kbd></dt><dd>Drop into place</dd><dt><kbd>P</kbd> <kbd>Esc</kbd></dt><dd>Pause / resume</dd></dl>
+      <div class="pace"><label for="speed">YOUR PACE</label><select id="speed"><option value="easy">Easy does it</option><option value="classic" selected>Classic</option><option value="fast">Fast fingers</option></select></div>
+      <p class="hint">The outline shows where your piece will land. Clear 10 lines to level up.</p>
+    </aside>
+  </main>
+  <footer>SMALL PIECES. A FRESH START. ONE MORE ROUND.</footer>
+</body>
+</html>
