@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08643b">
+  <title>Solitaire | Pocket Arcade</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="intro"><span>POCKET ARCADE / 007</span><h1>A little patience.</h1><p>Seven columns. Four suits. One quiet victory.</p></header>
+  <main>
+    <section class="window" aria-label="Klondike Solitaire">
+      <div class="titlebar"><span><span aria-hidden="true">&#9824;</span> Solitaire</span><span class="window-mark" aria-hidden="true">&#9829;</span></div>
+      <div class="toolbar"><button id="new-game" type="button">New game</button><button id="restart" type="button">Restart deal</button><label for="difficulty">Mode</label><select id="difficulty"><option value="beginner">Beginner</option><option value="classic">Classic</option></select><label for="draw-count">Draw</label><select id="draw-count" disabled title="Beginner mode uses one-card draws"><option value="1">One card</option><option value="3">Three cards</option></select><button id="help" type="button">Help</button></div>
+      <div class="dashboard"><span id="mode">BEGINNER / DRAW ONE</span><div><span>Moves <strong id="moves">0</strong></span><span>Time <strong id="time">00:00</strong></span><span>Home <strong id="home">0 / 52</strong></span></div></div>
+      <div id="board" class="board" aria-label="Card table">
+        <div class="top-row">
+          <div class="top-pile stock-area"><span class="pile-label">STOCK <span id="stock-count">24</span></span><button id="stock" type="button" class="slot stock-back" aria-label="Draw from stock"><span id="stock-symbol" aria-hidden="true">&#8635;</span></button></div>
+          <div class="top-pile waste-area"><span class="pile-label">WASTE</span><div id="waste" class="pile" data-type="waste" data-pile="0"><span class="empty-mark" aria-hidden="true">&#183;</span></div></div>
+          <div class="top-spacer" aria-hidden="true"></div>
+          <div class="top-pile"><span class="pile-label">A &#8594; K</span><div class="pile foundation" data-type="foundation" data-pile="0" id="foundation-0"></div></div>
+          <div class="top-pile"><span class="pile-label">A &#8594; K</span><div class="pile foundation" data-type="foundation" data-pile="1" id="foundation-1"></div></div>
+          <div class="top-pile"><span class="pile-label">A &#8594; K</span><div class="pile foundation" data-type="foundation" data-pile="2" id="foundation-2"></div></div>
+          <div class="top-pile"><span class="pile-label">A &#8594; K</span><div class="pile foundation" data-type="foundation" data-pile="3" id="foundation-3"></div></div>
+        </div>
+        <div id="tableau" class="tableau" aria-label="Seven tableau columns"></div>
+        <div id="celebration" class="celebration" aria-hidden="true"></div>
+      </div>
+      <div class="bottom-tools"><button id="undo" type="button" disabled>Undo</button><button id="hint" type="button">Hint</button><button id="auto" type="button" disabled>Auto finish</button><span id="selection">Tap a card, then its destination.</span></div>
+      <div class="statusbar"><span id="status" role="status" aria-live="polite">Beginner mode: all column cards are visible. Draw one card at a time.</span></div>
+    </section>
+    <section id="victory" class="victory" hidden aria-label="You won"><h2>All in good order.</h2><p id="victory-text"></p><button id="play-again" type="button">Deal again</button></section>
+    <section id="confirm" class="confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden><div><h2 id="confirm-title">Start a new deal?</h2><p id="confirm-text">Your current progress will be lost.</p><div><button id="confirm-yes" type="button">Deal cards</button><button id="confirm-no" type="button">Keep playing</button></div></div></section>
+    <details id="instructions" class="instructions"><summary>HOW TO PLAY</summary><p><strong>Choose your pace:</strong> Beginner is the default, with all column cards face up and one-card draws. Classic uses the original face-down deal and lets you choose one-card or three-card draws. Even in Beginner, only a bottom card or a valid downward, alternating-color sequence can move.</p><p><strong>The goal:</strong> build the four foundations at the top right from Ace to King, each in its own suit.</p><p><strong>The columns:</strong> build downward in alternating colors. Put a red 6 on a black 7, for example. Move a single card or a whole face-up sequence. Only a King or a sequence beginning with a King can fill an empty column. Uncovered face-down cards turn over automatically.</p><p><strong>The stock:</strong> turn over one or three cards. Only the top waste card can move. Click an empty stock to recycle the waste, with unlimited passes.</p><p><strong>Controls:</strong> drag cards, or click/tap a face-up card and then a destination. Double-click a card to send it to its foundation when legal. Keyboard: Tab between cards and piles, Enter/Space to select or move, Escape to cancel selection. Use the Undo and Hint buttons at any time.</p><p><strong>A little help:</strong> hints suggest legal moves, not a guaranteed winning strategy. Random deals in either mode are not guaranteed solvable. Auto finish becomes available once stock and waste are empty and every remaining card can be sent home without further rearrangement. Each automatic move can be undone. Restart deal gives you the same cards; New game shuffles a fresh deck. Changing the difficulty or draw mode starts a new deal.</p><p>The timer starts on your first move or stock action. Undo restores cards and the move count, not elapsed time. The timer stops when you win.</p></details>
+  </main>
+  <footer>THE CARDS ARE FAMILIAR. THE NEXT MOVE IS YOURS.</footer>
+</body>
+</html>

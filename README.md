@@ -90,3 +90,13 @@ The itch.io upload package is `galaxian\StarSquadron.zip`.
 ```powershell
 node --test galaxian\game.test.js
 ```
+
+## Solitaire
+
+Open `solitaire\index.html` for Klondike on green felt. Beginner mode starts with all column cards visible and one-card draws; Classic retains hidden cards and draw-one/draw-three options. Includes drag-and-drop or click/tap controls, keyboard play, undo, hints, timer, move counter, and auto finish. See [the game README](solitaire/README.md) for rules.
+
+The itch.io upload package is `solitaire\Solitaire.zip`.
+
+```powershell
+node --test solitaire\game.test.js
+```
