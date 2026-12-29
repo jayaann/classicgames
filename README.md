@@ -100,3 +100,13 @@ The itch.io upload package is `solitaire\Solitaire.zip`.
 ```powershell
 node --test solitaire\game.test.js
 ```
+
+## Sudoku
+
+Open `sudoku\index.html` for a classic number puzzle with uniquely solvable generated boards, Easy/Medium/Hard levels, pencil notes, undo, hints, mistake checking, and a pauseable timer. Includes keyboard navigation and a touch number pad. See [the game README](sudoku/README.md) for rules.
+
+The itch.io upload package is `sudoku\Sudoku.zip`.
+
+```powershell
+node --test sudoku\game.test.js
+```

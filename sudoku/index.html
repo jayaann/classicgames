@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9e3d4">
+  <title>Sudoku | Pocket Arcade</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="intro"><span>POCKET ARCADE / 008</span><h1>A place for every number.</h1><p>Nine rows. Nine columns. One satisfying solution.</p></header>
+  <main>
+    <section class="game-shell" aria-label="Sudoku game">
+      <div class="heading"><div><span class="eyebrow">THE DAILY PAUSE</span><h2>Sudoku</h2></div><div class="level"><label for="difficulty">YOUR CHALLENGE</label><select id="difficulty"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></div></div>
+      <div class="dashboard"><span id="level-label">EASY</span><span>Time <strong id="time">00:00</strong></span><span>Filled <strong id="filled">0 / 81</strong></span><button id="pause" type="button" disabled>PAUSE</button></div>
+      <div class="board-wrap"><div id="board" class="board" role="grid" aria-label="Sudoku, nine rows and nine columns" aria-rowcount="9" aria-colcount="9"></div><div id="pause-overlay" class="pause-overlay" hidden><span class="eyebrow">TAKE YOUR TIME</span><h2>A little breathing room.</h2><p>Your puzzle is waiting.</p><button id="resume" type="button">RESUME PUZZLE</button></div></div>
+      <div class="tools"><button id="notes" type="button" aria-pressed="false">PENCIL NOTES</button><button id="erase" type="button">ERASE</button><button id="undo" type="button" disabled>UNDO</button><button id="check" type="button">CHECK</button><button id="hint" type="button">HINT</button></div>
+      <div id="keypad" class="keypad" aria-label="Number keypad"></div>
+      <p id="status" class="status" role="status" aria-live="polite">Select a square, then choose a number. Easy is a good place to start.</p>
+      <div id="victory" class="victory" hidden><span class="eyebrow">NICELY DONE</span><h2>Everything adds up.</h2><p id="victory-text"></p><button id="play-again" type="button">ANOTHER PUZZLE</button></div>
+      <div class="deal-actions"><button id="new-game" type="button">NEW PUZZLE</button><button id="restart" type="button">RESTART THIS ONE</button></div>
+    </section>
+    <details id="instructions"><summary>HOW TO PLAY</summary><p>Fill each row, column, and bold 3 by 3 box with the numbers 1 through 9, without repeats. Dark printed numbers are clues and cannot be changed. Every generated puzzle has exactly one solution.</p><p>Click or tap a square, then use the number pad or your keyboard. Arrow keys move around the board. Backspace, Delete, or 0 erases. Press N to toggle pencil notes and P or Escape to pause or resume.</p><p>Pencil notes are reminders, not answers. Entering a number removes matching notes from its row, column, and box. Red squares indicate repeated numbers. Check highlights entered numbers that do not match the solution. Hint fills the selected square, or the next unfinished square if the selection is already correct. Hints are counted, but there is no score penalty or mistake limit.</p><p>Undo restores numbers, pencil notes, and hint count, not the clock. Restart gives you the same puzzle. New puzzle and difficulty changes ask before replacing a game in progress. Easy has more clues; Hard has fewer. These are clue-count levels, not a rating of the solving techniques required.</p><p>The timer starts on your first edit. Pausing hides the board and stops the timer; leaving the window or tab pauses an active puzzle. Progress is not saved across reloads.</p></details>
+  </main>
+  <div id="confirm" class="confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden><section><h2 id="confirm-title">Start a new puzzle?</h2><p id="confirm-text">Your current entries will be cleared.</p><div><button id="confirm-yes" type="button">START PUZZLE</button><button id="confirm-no" type="button">KEEP PLAYING</button></div></section></div>
+  <footer>A QUIET GRID. A CLEARER MIND. ONE MORE SQUARE.</footer>
+</body>
+</html>
